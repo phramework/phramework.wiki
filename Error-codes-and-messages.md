@@ -88,8 +88,42 @@ Status code 422
   ]
 }
 ```
+
+```json
+{
+  "errors": [
+    {
+      "status": 422,
+      "detail": "Incorrect parameters",
+      "title" : "Incorrect parameters",
+      "meta" : {
+        "incorrect": [{
+            "type": "integer",
+            "failure": "type"            
+        }]
+      }
+    }
+  ]
+}
+```
 ## MethodNotAllowedException
 Status code 405
+```json
+Allowed: DELETE, PUT
+
+{
+  "errors": [
+    {
+      "status": 422,
+      "detail": "Incorrect parameters",
+      "title" : "Incorrect parameters",
+      "meta" : {
+        "allowed": ["DELETE", "PUT"]
+      }
+    }
+  ]
+}
+```
 ## ServerException
 Status code 500
 ## NotImplementedException
