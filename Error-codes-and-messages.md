@@ -14,7 +14,7 @@ Basic error response object
 ```
 
 ## NotFoundException
-Status code 404
+Status code `404`
 Used when server has not found anything matching the Request-URI or requested resource. No indication is given of whether the condition is temporary or permanent.
 
 Examples:
@@ -30,15 +30,15 @@ Examples:
 }
 ```
 ## RequestException
-Status code 400
+Status code `400`
 ## PermissionException
-Status code 403
+Status code `403`
 ## ForbiddenException
-Status code 403
+Status code `403`
 ## UnauthorizedException
-Status code 401
+Status code `401`
 ## MissingParametersException
-Status code 422
+Status code `422`
 ```json
 {
   "errors": [
@@ -54,7 +54,8 @@ Status code 422
 }
 ```
 ## IncorrectParametersException
-Status code 422
+Status code `422`
+### 1
 ```json
 {
   "errors": [
@@ -88,7 +89,19 @@ Status code 422
   ]
 }
 ```
-
+### 2
+#### Request
+```json
+{
+    "data":{
+        "type": "user_data",
+        "attributes" : {
+            "value": "XX432423"
+        }
+    }
+}
+```
+#### Response
 ```json
 {
   "errors": [
@@ -107,7 +120,7 @@ Status code 422
 }
 ```
 ## MethodNotAllowedException
-Status code 405
+Status code `405`
 ```json
 Allowed: DELETE, PUT
 
@@ -125,8 +138,8 @@ Allowed: DELETE, PUT
 }
 ```
 ## ServerException
-Status code 500
+Status code `500`
 ## NotImplementedException
-Status code 501
+Status code `501`
 ## Exception
-Status code 400
+Status code `400`
