@@ -39,8 +39,55 @@ Status code 403
 Status code 401
 ## MissingParametersException
 Status code 422
+```json
+{
+  "errors": [
+    {
+      "status": 422,
+      "detail": "Missing parameters",
+      "title" : "Missing parameters",
+      "meta" : {
+        "missing": ["name", "last_name"]
+      }
+    }
+  ]
+}
+```
 ## IncorrectParametersException
 Status code 422
+```json
+{
+  "errors": [
+    {
+      "status": 422,
+      "detail": "Incorrect parameters",
+      "title" : "Incorrect parameters",
+      "meta" : {
+        "incorrect": [
+        {
+            "type": "object",
+            "failure": "properties",
+            "properties": {
+              "first_name": [
+                {
+                  "type": "string",
+                  "failure": "type"
+                }
+              ],
+              "birth_date": [
+                {
+                  "type": "date",
+                  "failure": "format"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+```
 ## MethodNotAllowedException
 Status code 405
 ## ServerException
