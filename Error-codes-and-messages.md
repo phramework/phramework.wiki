@@ -119,6 +119,65 @@ Status code `422`
   ]
 }
 ```
+### 3
+#### Validation model
+```
+{
+  "type": "object",
+  "properties": {
+    "data": {
+      "type": "object",
+      "properties": {
+        "attributes": {
+          "type": "object",
+          "properties": {
+            "my_int": {
+              "type": "integer"
+            },
+          },
+          "required": ["my_int"]
+        }
+      },
+      "required": ["attributes"]
+    }
+  },
+  "required": ["data"]
+}
+```
+#### Response
+```json
+{
+  "errors": [{
+    "status": 422,
+    "detail": "Incorrect parameters",
+    "title": "Incorrect parameters",
+    "meta": {
+      "incorrect": [{
+        "type": "object",
+        "failure": "properties",
+        "properties": {
+          "data": [{
+            "type": "object",
+            "failure": "properties",
+            "properties": {
+              "attributes": [{
+                "type": "object",
+                "failure": "properties",
+                "properties": {
+                  "my_int": [{
+                    "type": "integer",
+                    "failure": "type"
+                  }]
+                }
+              }]
+            }
+          }]
+        }
+      }]
+    }
+  }]
+}
+```
 ## MethodNotAllowedException
 Status code `405`
 ```json
