@@ -121,7 +121,7 @@ Status code `422`
 ```
 ### 3
 #### Validation model
-```
+```json
 {
   "type": "object",
   "properties": {
